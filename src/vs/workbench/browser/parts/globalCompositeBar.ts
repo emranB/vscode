@@ -48,6 +48,7 @@ import { KeyCode } from '../../../base/common/keyCodes.js';
 import { ACTIVITY_BAR_BADGE_BACKGROUND, ACTIVITY_BAR_BADGE_FOREGROUND } from '../../common/theme.js';
 import { IBaseActionViewItemOptions } from '../../../base/browser/ui/actionbar/actionViewItems.js';
 import { ICommandService } from '../../../platform/commands/common/commands.js';
+import { IViewsService } from '../../services/views/common/viewsService.js';
 import { IDefaultAccountService } from '../../../platform/defaultAccount/common/defaultAccount.js';
 import { WORKBENCH_MENU_MOTION_CLASS, workbenchMenuCloseAnimation } from '../actions/menuMotion.js';
 import { createCodexAccountMenuActions, ICodexAccountService, shouldShowCodexAccount } from '../../services/agentHost/browser/codexAccountService.js';
@@ -74,6 +75,8 @@ export class GlobalCompositeBar extends Disposable {
 		@IInstantiationService private readonly instantiationService: IInstantiationService,
 		@IStorageService private readonly storageService: IStorageService,
 		@IExtensionService private readonly extensionService: IExtensionService,
+		@ICommandService commandService: ICommandService,
+		@IViewsService views: IViewsService,
 	) {
 		super();
 
@@ -105,7 +108,7 @@ export class GlobalCompositeBar extends Disposable {
 						});
 				}
 
-				throw new Error(`No view item for action '${action.id}'`);
+				return undefined;
 			},
 			orientation: ActionsOrientation.VERTICAL,
 			ariaLabel: localize('manage', "Manage"),
@@ -116,6 +119,27 @@ export class GlobalCompositeBar extends Disposable {
 			this.globalActivityActionBar.push(this.accountAction, { index: GlobalCompositeBar.ACCOUNTS_ACTION_INDEX });
 		}
 
+		const agent = this._register(new Action(
+			'workbench.action.toggleSovereignAgent',
+			localize('toggleSovereignAgent', "Toggle Sovereign Agent"),
+			ThemeIcon.asClassName(Codicon.commentDiscussion),
+			true,
+			() => commandService.executeCommand('workbench.action.toggleSovereignAgent'),
+		));
+		const view = 'kilo-code.SidebarProvider';
+		const apply = (visible: boolean) => {
+			agent.checked = visible;
+			agent.label = visible
+				? localize('hideSovereignAgent', "Hide Sovereign Agent")
+				: localize('showSovereignAgent', "Show Sovereign Agent");
+		};
+		apply(views.isViewVisible(view));
+		this._register(views.onDidChangeViewVisibility(event => {
+			if (event.id === view) {
+				apply(event.visible);
+			}
+		}));
+		this.globalActivityActionBar.push(agent, { icon: true, label: false });
 		this.globalActivityActionBar.push(this.globalActivityAction);
 
 		this.registerListeners();
@@ -147,7 +171,7 @@ export class GlobalCompositeBar extends Disposable {
 	}
 
 	private toggleAccountsActivity() {
-		const accountsVisible = this.globalActivityActionBar.length() === 2;
+		const accountsVisible = this.globalActivityActionBar.length() === 3;
 		if (accountsVisible === this.accountsVisibilityPreference) {
 			return;
 		}

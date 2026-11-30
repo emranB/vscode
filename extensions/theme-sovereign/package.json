@@ -1,0 +1,25 @@
+{
+  "name": "theme-sovereign",
+  "displayName": "Sovereign Theme",
+  "description": "The default color theme for Sovereign IDE.",
+  "publisher": "sovereign",
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": { "vscode": "*" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      {
+        "id": "Sovereign Dark",
+        "label": "Sovereign Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/sovereign-dark.json"
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.colorTheme": "Sovereign Dark",
+      "workbench.preferredDarkColorTheme": "Sovereign Dark",
+      "window.menuBarVisibility": "compact"
+    }
+  }
+}

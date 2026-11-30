@@ -2365,7 +2365,12 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 		this.workbenchGrid.setViewVisible(this.bannerPartView, !hidden);
 	}
 
+	private allowEmptyEditorArea = false;
+
 	private setEditorHidden(hidden: boolean): void {
+		if (!hidden) {
+			this.allowEmptyEditorArea = false;
+		}
 		if (!hidden && this.setAuxiliaryBarMaximized(false) && this.isVisible(Parts.EDITOR_PART)) {
 			this.clearEditorHiddenByChat();
 			return; // return: leaving maximised auxiliary bar made this part visible
@@ -2403,7 +2408,7 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 
 		// The editor and panel cannot be hidden at the same time
 		// unless we have a maximized auxiliary bar or a chat part shows
-		if (hidden && !this.isVisible(Parts.PANEL_PART) && !this.isAuxiliaryBarMaximized() && !this.isVisible(Parts.CHAT_PART)) {
+		if (hidden && !this.allowEmptyEditorArea && !this.isVisible(Parts.PANEL_PART) && !this.isAuxiliaryBarMaximized() && !this.isVisible(Parts.CHAT_PART)) {
 			this.setPanelHidden(false, true);
 		}
 	}
@@ -2948,6 +2953,11 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 				this.openViewContainer(ViewContainerLocation.AuxiliaryBar, viewletToOpen, !skipLayout);
 			}
 		}
+	}
+
+	setSovereignEditorHidden(hidden: boolean): void {
+		this.allowEmptyEditorArea = hidden;
+		this.setEditorHidden(hidden);
 	}
 
 	setPartHidden(hidden: boolean, part: Parts): void {

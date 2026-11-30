@@ -628,6 +628,8 @@ export interface IWorkbenchLayoutService extends ILayoutService {
 	 */
 	setPartHidden(hidden: boolean, part: Parts): void;
 
+	setSovereignEditorHidden?(hidden: boolean): void;
+
 	/**
 	 * Returns whether the layout surface that represents the secondary sidebar is visible.
 	 */

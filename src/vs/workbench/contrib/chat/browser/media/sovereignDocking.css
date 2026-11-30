@@ -1,0 +1,113 @@
+.monaco-workbench .sovereign-dock-host > .sovereign-dock-handle {
+	position: relative;
+	z-index: 3;
+	flex: 0 0 22px;
+	align-self: center;
+	width: 22px;
+	height: 24px;
+	margin-inline: 3px;
+	border: 1px solid transparent;
+	border-radius: 5px;
+	background: transparent;
+	color: var(--vscode-descriptionForeground);
+	font: inherit;
+	line-height: 16px;
+	cursor: grab;
+	touch-action: none;
+	-webkit-app-region: no-drag;
+}
+
+.monaco-workbench .sovereign-dock-handle:hover,
+.monaco-workbench .sovereign-dock-handle:focus-visible {
+	border-color: var(--vscode-focusBorder);
+	color: var(--vscode-foreground);
+}
+
+.monaco-workbench .sovereign-dock-overlay {
+	position: absolute;
+	inset: 40px 8px 24px;
+	z-index: 2000;
+	display: grid;
+	grid-template: 1fr 2fr 1fr / 1fr 2fr 1fr;
+	gap: 10px;
+	pointer-events: auto;
+}
+
+.monaco-workbench .sovereign-dock-zone {
+	display: grid;
+	place-items: center;
+	border: 1px dashed var(--vscode-focusBorder);
+	border-radius: 10px;
+	color: var(--vscode-foreground);
+	background: color-mix(in srgb, var(--vscode-editorWidget-background) 90%, transparent);
+	font-weight: 600;
+	pointer-events: auto;
+}
+
+.monaco-workbench .sovereign-dock-zone.active {
+	border-style: solid;
+	background: color-mix(in srgb, var(--vscode-list-activeSelectionBackground) 94%, transparent);
+	outline: 2px solid var(--vscode-focusBorder);
+}
+
+.monaco-workbench .sovereign-dock-zone[data-dock="left"] { grid-area: 1 / 1 / 4 / 2; }
+.monaco-workbench .sovereign-dock-zone[data-dock="right"] { grid-area: 1 / 3 / 4 / 4; }
+.monaco-workbench .sovereign-dock-zone[data-dock="above"] { grid-area: 1 / 2 / 2 / 3; }
+.monaco-workbench .sovereign-dock-zone[data-dock="below"] { grid-area: 3 / 2 / 4 / 3; }
+
+.monaco-workbench .sovereign-dock-overlay.preparing { opacity: 0; }
+
+.monaco-workbench.sovereign-workbench {
+	container: sovereign-workbench / inline-size;
+}
+
+.sovereign-workbench .sovereign-title-wordmark {
+	color: var(--vscode-titleBar-activeForeground);
+	font-size: 13px;
+	font-weight: 650;
+	letter-spacing: 0.015em;
+	line-height: 1;
+	margin-inline: 9px 6px;
+	white-space: nowrap;
+	-webkit-app-region: drag;
+}
+
+.sovereign-workbench .part > .title.sovereign-dock-host {
+	background: color-mix(in srgb, var(--vscode-titleBar-activeBackground) 80%, var(--vscode-editor-background));
+	border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.sovereign-workbench .part > .title.sovereign-dock-host > .sovereign-dock-handle:focus-visible {
+	background: var(--vscode-toolbar-hoverBackground);
+	outline: 2px solid var(--vscode-focusBorder);
+	outline-offset: -2px;
+}
+
+@container sovereign-workbench (max-width: 1050px) {
+	.sovereign-workbench .sovereign-title-wordmark { display: none; }
+}
+
+.sovereign-workbench .sovereign-layout-button {
+	position: relative;
+	z-index: 2;
+	-webkit-app-region: no-drag;
+	align-self: center;
+	margin-inline: 4px 8px;
+	padding: 3px 9px;
+	border: 1px solid var(--vscode-panel-border);
+	border-radius: 6px;
+	background: transparent;
+	color: var(--vscode-titleBar-activeForeground);
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.sovereign-workbench .sovereign-layout-button:hover {
+	background: var(--vscode-toolbar-hoverBackground);
+}
+
+.sovereign-workbench .sovereign-layout-button:focus-visible {
+	outline: 2px solid var(--vscode-focusBorder);
+	outline-offset: 1px;
+}
