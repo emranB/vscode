@@ -431,11 +431,11 @@ class SovereignChatStartup extends Disposable {
 		}
 		const handles = new Map<DockPanel, { host: HTMLElement; store: DisposableStore }>();
 		this._register({ dispose: () => handles.forEach(handle => handle.store.dispose()) });
+		const partFor = (location: ViewContainerLocation | null) =>
+			location === ViewContainerLocation.Sidebar ? Parts.SIDEBAR_PART :
+				location === ViewContainerLocation.AuxiliaryBar ? Parts.AUXILIARYBAR_PART :
+					location === ViewContainerLocation.Panel ? Parts.PANEL_PART : undefined;
 		const renderHandles = () => {
-			const partFor = (location: ViewContainerLocation | null) =>
-				location === ViewContainerLocation.Sidebar ? Parts.SIDEBAR_PART :
-					location === ViewContainerLocation.AuxiliaryBar ? Parts.AUXILIARYBAR_PART :
-						location === ViewContainerLocation.Panel ? Parts.PANEL_PART : undefined;
 			for (const panel of ['files', 'chat'] as const) {
 				const container = panel === 'files' ? descriptors.getViewContainerById(filesContainer) : descriptors.getViewContainerByViewId(kiloView);
 				const visible = panel === 'files' ? views.isViewContainerVisible(filesContainer) : views.isViewVisible(kiloView);
@@ -479,6 +479,11 @@ class SovereignChatStartup extends Disposable {
 					}
 					if (editorMode === 'empty' || editorMode === 'hidden') {
 						layout.setSovereignEditorHidden?.(true);
+					}
+					const agentContainer = descriptors.getViewContainerByViewId(kiloView);
+					const agentPart = agentContainer && partFor(descriptors.getViewContainerLocation(agentContainer));
+					if (agentPart && layout.isVisible(agentPart) && !views.isViewVisible(kiloView)) {
+						await views.openView(kiloView, false);
 					}
 					this.opened = true;
 					return;
