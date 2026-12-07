@@ -1,0 +1,48 @@
+.sovereign-inline-review {
+	white-space: pre;
+	overflow: hidden;
+}
+
+.monaco-editor .sovereign-review-addition {
+	background: var(--vscode-diffEditor-insertedLineBackground);
+}
+
+.sovereign-inline-review .sovereign-review-deletion {
+	background: var(--vscode-diffEditor-removedLineBackground);
+	text-decoration: line-through;
+}
+
+.sovereign-inline-review-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 2lh;
+}
+
+.sovereign-inline-review-actions button {
+	padding: 2px 7px;
+	border: 1px solid var(--vscode-button-border, transparent);
+	border-radius: 3px;
+	color: var(--vscode-button-secondaryForeground);
+	background: var(--vscode-button-secondaryBackground);
+	cursor: pointer;
+}
+
+.sovereign-inline-review-actions button:hover {
+	background: var(--vscode-button-secondaryHoverBackground);
+}
+
+.sovereign-inline-review-actions button:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+}
+
+
+/* Monaco's text layer normally sits over view zones. Only our controls receive clicks. */
+.monaco-editor .view-zones:has(.sovereign-inline-review-actions) {
+	z-index: 2;
+	pointer-events: none;
+}
+
+.monaco-editor .sovereign-inline-review-actions button {
+	pointer-events: auto;
+}
