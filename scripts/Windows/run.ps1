@@ -15,5 +15,10 @@ $exe = Join-Path $base 'Sovereign IDE.exe'
 if (!(Test-Path -LiteralPath $exe -PathType Leaf)) {
     $exe = Join-Path $base 'VSCode-win32-x64/Sovereign IDE.exe'
 }
-if ($Folder) { & $exe (Resolve-Path -LiteralPath $Folder).Path }
-else { & $exe }
+$options = @()
+if ($env:SOVEREIGN_AGENT_MODE) {
+    $options += '--user-data-dir'
+    $options += Join-Path $env:APPDATA "sovereign-$env:SOVEREIGN_AGENT_MODE"
+}
+if ($Folder) { $options += (Resolve-Path -LiteralPath $Folder).Path }
+& $exe @options

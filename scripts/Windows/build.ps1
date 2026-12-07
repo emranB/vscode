@@ -5,7 +5,7 @@ function Invoke-Checked($command, [string[]]$arguments) {
     & $command @arguments
     if ($LASTEXITCODE) { throw "$command failed with exit code $LASTEXITCODE." }
 }
-if (!(Test-Path "$backend/packages/opencode/dist/@kilocode/cli-windows-x64/bin/kilo.exe")) {
+if ($env:SOVEREIGN_NATIVE_CLI_BUILT -ne '1' -or !(Test-Path "$backend/packages/opencode/dist/@kilocode/cli-windows-x64/bin/kilo.exe")) {
     Invoke-Checked "$backend/scripts/Windows/build.ps1" @()
 }
 Push-Location $backend
