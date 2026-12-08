@@ -2005,7 +2005,7 @@ Semantic text search now supports AI-powered keyword suggestions. By enabling th
 
 **Setting**: `github.copilot.nextEditSuggestions.enabled`
 
-We're excited to introduce a new model powering NES, designed to provide faster and more contextually relevant code recommendations. This updated model offers improved performance, delivering suggestions with reduced latency, and offering suggestions that are less intrusive and align more closely with your recent edits. This update is part of our ongoing commitment to refining AI-assisted development tools within Visual Studio Code.
+We're excited to introduce a new model powering NES, designed to provide faster and more contextually relevant code recommendations. This updated model offers improved performance, delivering suggestions with reduced latency, and offering suggestions that are less intrusive and align more closely with your recent edits.
 
 #### Import suggestions
 
